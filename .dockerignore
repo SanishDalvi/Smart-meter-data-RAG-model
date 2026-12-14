@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.env
+Data/cleaned_daily_dataset/
+Data/halfhourly_dataset_cleaned/
+vector_store/energy_records.db
+tests/
+

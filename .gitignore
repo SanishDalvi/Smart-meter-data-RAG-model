@@ -1,0 +1,15 @@
+# Secrets & environments
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw smart-meter CSV datasets and full daily-row DB exceed GitHub's 100 MB limit
+# (vector_store/energy.index, chunks.pkl, and energy_summary.db stay trackable for deployment)
+Data/halfhourly_dataset_cleaned/
+Data/cleaned_daily_dataset/
+vector_store/energy_records.db
+vector_store/*.db.tmp
+

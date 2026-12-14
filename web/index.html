@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridMind — Energy Telemetry &amp; Hybrid RAG</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2309090b' stroke='%23e58538' stroke-width='1.5'/%3E%3Cpath d='M4 13h4l2.2-5.5 3.4 9 2.4-5.5H20' fill='none' stroke='%23fafafa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Smart-meter energy intelligence grounded in 5,558 UK households (2.58M daily rows) and technical conservation guides."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="landing">
+  <div class="backdrop-stage" aria-hidden="true">
+    <canvas id="waves-canvas" class="waves-canvas"></canvas>
+    <div class="film-grain"></div>
+  </div>
+
+  <!-- Full-Bleed Sticky Glass Header -->
+  <header class="nav-shell">
+    <nav class="glass-nav" aria-label="Primary navigation">
+      <a class="brand" href="./index.html" title="GridMind Overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">GridMind</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Overview</a>
+        <a class="nav-link" href="./chatbot.html">Chatbot</a>
+        <a class="nav-link" href="./samples.html">Data Sample</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="status-pill" href="./chatbot.html" title="GridMind status">
+          <span class="status-dot"></span>
+          <span class="mono">Grid Online</span>
+        </a>
+
+        <button
+          id="theme-btn"
+          class="theme-toggle"
+          type="button"
+          data-rb="magnet"
+          data-magnet-strength="0.22"
+          aria-label="Toggle light/dark theme"
+          title="Toggle theme"
+        >
+          <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-scroll-bar" aria-hidden="true"><span id="scroll-progress"></span></div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- Hero Section -->
+    <section id="overview" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot"></span>
+            <span>Enterprise Grid &amp; Meter Analytics</span>
+          </div>
+
+          <h1 class="hero-title" data-rb="blur-text">
+            Smart-meter intelligence, verified to the kWh.
+          </h1>
+
+          <p class="hero-lead">
+            Monitor half-hourly load curves, audit high-draw accounts, and uncover actionable efficiency strategies—with every number grounded directly in metered telemetry.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="./chatbot.html" data-rb="magnet" data-magnet-strength="0.2">
+              <span>Open Chatbot</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+
+            <a class="btn-glass" href="./samples.html" data-rb="glass" data-rb-magnet="true">
+              <span>Inspect Data Sample</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row tabular">
+            <span>Half-Hourly Resolution</span>
+            <span>Multi-Year History</span>
+            <span>Source-Verified Answers</span>
+          </div>
+        </div>
+
+        <!-- Floating Glass Telemetry Panel -->
+        <aside class="hero-specimen" data-rb="glass" data-rb-spot="true" aria-label="24-hour smart-meter load curve">
+          <div class="specimen-top">
+            <div>
+              <h2 class="specimen-title">Observed 24-Hour Grid Load</h2>
+              <p class="specimen-sub">Mean kWh per 30-min interval across residential feeders</p>
+            </div>
+            <div id="spark-readout" class="spark-readout">
+              <span>Peak 7:00 PM</span>
+              <strong class="mono">0.321 kWh/30m</strong>
+            </div>
+          </div>
+
+          <div id="spark-bars" class="spark-bars" role="group" aria-label="Hourly load bars"></div>
+
+          <div class="specimen-axis mono">
+            <span>00:00</span>
+            <span>04:00 (0.112)</span>
+            <span>12:00</span>
+            <span>19:00 (0.321)</span>
+            <span>23:00</span>
+          </div>
+
+          <div class="specimen-footer">
+            <span>Select any bar to open peak analysis</span>
+            <span class="mono">10.01 kWh/day avg</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Indexed Telemetry Benchmarks -->
+    <section id="telemetry" class="corpus-section corpus-compact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Operational scale built on verified utility telemetry.</h2>
+          <p class="section-desc">
+            Every consumption calculation, peak-hour window, and conservation tactic is backed by longitudinal smart-meter history.
+          </p>
+        </div>
+
+        <div class="metric-ledger" data-rb="glass" style="margin-bottom:0">
+          <div class="metric-cell">
+            <strong class="metric-value" data-rb="countup" data-target="10.01" data-decimals="2" data-suffix=" kWh">10.01 kWh</strong>
+            <span class="metric-label">Mean Daily Household Load</span>
+            <span class="metric-sub">Residential consumption baseline</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="metric-value" data-rb="countup" data-target="0.321" data-decimals="3" data-suffix=" kWh">0.321 kWh</strong>
+            <span class="metric-label">Evening Interval Peak</span>
+            <span class="metric-sub">Recorded at 7:00 PM per 30 min</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="metric-value" data-rb="countup" data-target="2.9" data-decimals="1" data-suffix="×">2.9×</strong>
+            <span class="metric-label">Peak-to-Base Surge</span>
+            <span class="metric-sub">4:00 AM trough to 7:00 PM peak</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="metric-value" data-rb="countup" data-target="85" data-suffix="%">85%</strong>
+            <span class="metric-label">Lighting Load Savings</span>
+            <span class="metric-sub">LED retrofit efficiency benchmark</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>GridMind</strong>
+        <span>Energy Telemetry &amp; Advisory Copilot</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="./chatbot.html">Chatbot</a>
+        <a href="./samples.html">Data Sample</a>
+        <button id="back-to-top-btn" class="top-link" type="button">Top &uarr;</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="./reactbits.js"></script>
+  <script src="./rag-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

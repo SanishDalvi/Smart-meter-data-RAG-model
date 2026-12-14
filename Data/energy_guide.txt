@@ -1,0 +1,31 @@
+Energy Domain Reference Guide & Conservation Playbook
+
+1. Energy Basics & Electricity Units
+Energy is the capacity to do work or produce heat, measured in kilowatt-hours (kWh) on electricity bills.
+Power (kW) is the rate of electricity use at a single moment, while Energy (kWh) is power multiplied by time. For example, running a 1,000-watt (1 kW) appliance for 1 hour uses 1 kWh (1 electricity unit).
+Typical household smart-meter consumption in this dataset averages about 10 kWh per day (roughly 300 kWh per month). Households averaging 20 to 40+ kWh per day are typically heavy users with electric heating, air conditioning, electric water heaters, or continuous appliance loads.
+
+2. Grid Peak Hours & Smart-Meter Load Shifting
+Residential electricity demand follows a strong daily cycle: demand is lowest overnight between 2:00 AM and 5:00 AM (around 0.11 to 0.12 kWh per half-hour) and peaks in the evening between 6:00 PM and 9:00 PM (around 0.31 to 0.32 kWh per half-hour).
+Weekend electricity use (especially Sunday) is typically higher than weekdays because more people are at home running cooking, laundry, and entertainment appliances.
+Shifting high-draw tasks—such as washing machines, dishwashers, dryers, and EV charging—out of the 6:00 PM to 9:00 PM evening peak toward off-peak hours (late night or midday) reduces peak grid strain and lowers bills on time-of-use tariffs.
+
+3. Modern Lighting Efficiency (LED vs. CFL vs. Incandescent)
+LED bulbs are the most efficient household lighting option, using 80% to 85% less electricity than traditional incandescent bulbs and lasting 15 to 25 times longer.
+A 9-watt to 10-watt LED bulb produces roughly the same brightness as a 60-watt incandescent bulb or a 15-watt CFL, without containing mercury.
+Pairing LED lighting with task lamps, daylighting, motion sensors, and turning off lights in empty rooms gives immediate lighting savings.
+
+4. Cooling, Air Conditioning & Heating Optimization
+Raising an air conditioner thermostat by 1 deg C above 22 deg C cuts cooling energy by 3% to 5%; 24 deg C to 25 deg C (75 deg F to 77 deg F) provides strong comfort at much lower cost.
+Using a ceiling fan (about 30 to 75 watts) creates a wind-chill effect so rooms feel 2 to 3 deg C cooler, letting you raise the AC thermostat or skip AC entirely on mild days.
+Shading sunlit windows with blinds or trees can reduce cooling energy use by up to 40%. Cleaning AC air filters monthly maintains airflow and prevents compressor strain.
+
+5. Standby ("Vampire") Loads, Computers & Appliances
+Plugged-in phone/laptop chargers, set-top boxes, gaming consoles, and idle desktop monitors draw standby power 24/7, often accounting for 5% to 10% of home electricity use. Using smart power strips and enabling computer sleep mode cuts computer energy waste by roughly 40%.
+Water heating often represents 15% to 20% of home energy; lowering a storage water heater from 60 deg C to 50 deg C saves roughly 18% of water-heating energy.
+Refrigerators run continuously: keep the fridge at 3 deg C to 4 deg C and freezer at -18 deg C, allow airflow behind the unit, dust condenser coils, and test door rubber seals so cold air does not leak.
+When boiling water, use an electric kettle with auto shut-off and heat only the exact amount of water needed.
+
+6. What This Energy Assistant Can Help You With
+This assistant combines smart-meter data across 5,558 households (2011 to 2014) with practical energy-conservation guidance. You can ask for any customer ID's daily/monthly/yearly usage and peak hours, grid-wide weekday or hourly patterns, block summaries, or specific appliance saving tips.
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Sample — GridMind Corpus Inspector</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2309090b' stroke='%23e58538' stroke-width='1.5'/%3E%3Cpath d='M4 13h4l2.2-5.5 3.4 9 2.4-5.5H20' fill='none' stroke='%23fafafa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Inspect real sample CSV rows, TXT conservation guides, SQLite summaries, and FAISS vectors indexed in GridMind."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="samples">
+  <div class="backdrop-stage" aria-hidden="true">
+    <canvas id="waves-canvas" class="waves-canvas"></canvas>
+    <div class="film-grain"></div>
+  </div>
+
+  <header class="nav-shell">
+    <nav class="glass-nav" aria-label="Primary navigation">
+      <a class="brand" href="./index.html" title="GridMind Overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">GridMind</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./chatbot.html">Chatbot</a>
+        <a class="nav-link is-active" href="./samples.html" aria-current="page">Data Sample</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="status-pill" href="./chatbot.html" title="Open GridMind Assistant">
+          <span class="status-dot"></span>
+          <span class="mono">Grid Online</span>
+        </a>
+
+        <button
+          id="theme-btn"
+          class="theme-toggle"
+          type="button"
+          data-rb="magnet"
+          data-magnet-strength="0.22"
+          aria-label="Toggle light/dark theme"
+          title="Toggle theme"
+        >
+          <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-scroll-bar" aria-hidden="true"><span id="scroll-progress"></span></div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="samples-hero">
+      <div class="container">
+        <h1 class="samples-title" data-rb="blur-text">
+          Telemetry schema, meter previews, and advisory guides.
+        </h1>
+
+        <p class="samples-lead">
+          Inspect representative DataFrames from interval streams, daily consumption ledgers, aggregated feeder views, and energy-efficiency manuals. Select any panel to test live in the assistant.
+        </p>
+
+        <div class="metric-ledger" data-rb="glass">
+          <div class="metric-cell">
+            <strong class="metric-value">30-min</strong>
+            <span class="metric-label">Interval Cadence</span>
+            <span class="metric-sub">Half-hourly load telemetry</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="metric-value">2011–14</strong>
+            <span class="metric-label">Longitudinal Span</span>
+            <span class="metric-sub">Multi-year feeder history</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="metric-value">kWh</strong>
+            <span class="metric-label">Metered Precision</span>
+            <span class="metric-sub">Daily &amp; monthly rollups</span>
+          </div>
+          <div class="metric-cell">
+            <strong class="metric-value">Cited</strong>
+            <span class="metric-label">Verifiable Outputs</span>
+            <span class="metric-sub">Meter Data + Guide grounding</span>
+          </div>
+        </div>
+
+        <div class="samples-toolbar" data-rb="glass">
+          <div class="sample-tabs" role="tablist" aria-label="Filter corpus data samples">
+            <button class="sample-tab is-active" type="button" data-sample-tab="all">All Corpus</button>
+            <button class="sample-tab" type="button" data-sample-tab="halfhourly">Half-Hourly CSV</button>
+            <button class="sample-tab" type="button" data-sample-tab="daily">Daily CSV</button>
+            <button class="sample-tab" type="button" data-sample-tab="sqlite">SQLite Summaries</button>
+            <button class="sample-tab" type="button" data-sample-tab="txt">TXT Guides</button>
+            <button class="sample-tab" type="button" data-sample-tab="vectors">FAISS Chunks</button>
+          </div>
+
+          <label class="sample-search-wrap" aria-label="Search sample rows">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="sample-search"
+              class="sample-search-input"
+              type="search"
+              placeholder="Filter MAC ID, block, LED, kWh..."
+            />
+          </label>
+        </div>
+
+        <div id="samples-root" class="sample-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>GridMind</strong>
+        <span>Sample corpus read from Data/ and vector_store/.</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="./index.html">Overview</a>
+        <a href="./chatbot.html">Chatbot</a>
+        <button id="back-to-top-btn" class="top-link" type="button">Top &uarr;</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="./reactbits.js"></script>
+  <script src="./rag-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

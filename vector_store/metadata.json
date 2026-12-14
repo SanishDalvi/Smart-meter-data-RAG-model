@@ -1,0 +1,14 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "index_type": "IndexFlatL2",
+  "dimension": 384,
+  "total_chunks": 5707,
+  "txt_chunks": 27,
+  "csv_chunks": 5680,
+  "unique_customers": 5558,
+  "daily_rows": 2583110,
+  "halfhourly_blocks": 32,
+  "monthly_rows": 117120,
+  "hourly_rows": 38352,
+  "sqlite_enabled": true
+}
